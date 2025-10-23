@@ -62,9 +62,10 @@ export default function Index() {
         Alert.alert("Error", "Failed to update todo");
       }
     }
+    setEditingId(null);
   };
 
-  const handleCancleEdit = () => {
+  const handleCancelEdit = () => {
     setEditingId(null);
     setEditText("");
   };
@@ -134,7 +135,7 @@ export default function Index() {
                     <Text style={homeStyles.editButtonText}>Save</Text>
                   </LinearGradient>
                 </TouchableOpacity>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={handleCancelEdit}>
                   <LinearGradient
                     colors={colors.gradients.muted}
                     style={homeStyles.editButton}
